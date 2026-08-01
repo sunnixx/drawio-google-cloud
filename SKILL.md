@@ -83,7 +83,16 @@ Anything missing is either a gap in the design or a gap in the drawing — say w
 
 ## Reference example
 
-- **[example-landing-zone.drawio](assets/example-landing-zone.drawio)** — Anonymized landing zone. It implements a **hub-and-spoke with centralized inspection** (Google's network design Option 2) using NCC instead of VPC Peering for the spoke attachments. If the user's design is Option 1 (Shared VPC per environment — Google's default recommendation) or Option 4 (Private Service Connect), reuse the containers, edge band, and legend from it but replace the NCC bar and spoke row per the variant in `layout-patterns.md`. Contents: Shared VPC host project with a 5-subnet hub across two zones, NCC hub with 5 service-project spokes, Cloud Armor + global external ALB + Cloud NGFW inbound chain, Cloud NAT + Secure Web Proxy egress, Dedicated Interconnect primary with HA VPN backup, org-wide ops/security band, and a legend with a numbered traffic-path narrative
+- **[example-landing-zone.drawio](assets/example-landing-zone.drawio)** — Anonymized landing zone with an API and data platform on top. It implements a **hub-and-spoke with centralized inspection** (Google's network design Option 2) using NCC instead of VPC Peering for the spoke attachments. If the user's design is Option 1 (Shared VPC per environment — Google's default recommendation) or Option 4 (Private Service Connect), reuse the containers, edge band, and legend from it but replace the NCC bar and spoke row per the variant in `layout-patterns.md`. Contents, top to bottom:
+
+  1. External entities — Internet, public users, partner API consumers, Cloud Identity / external IdP with a federation arrow into the org
+  2. Google global edge band — Cloud DNS, Cloud Armor, Cloud CDN, global external ALB, IAP; org-wide ops/security on the right (Logging sink, Monitoring, SCC, KMS, IAM)
+  3. **Integration layer** — `prj-apigee`: Apigee X runtime plane (API proxies → runtime instance → PSC service attachment, in the Google-managed tenant project peered to the hub) and the management plane (Apigee Analytics, Advanced API Security, developer portal, registered consumers)
+  4. Shared VPC host project — 5-subnet hub (mgmt, proxy-only, NGFW, egress, transit) across two zones, Cloud NAT + Secure Web Proxy egress, Dedicated Interconnect primary with HA VPN backup
+  5. NCC hub bar, then the spoke row: `prj-shared-svcs`, the **`/gke-platform` folder holding the GKE farm** (`prj-gke-prod` / `prj-gke-test` / `prj-gke-dev`, one service project and one spoke each), and `prj-data` with the Pub/Sub → Dataflow → Cloud Storage / BigQuery → Looker pipeline
+  6. Legend with eight flow classes and a twelve-step traffic-path narrative
+
+  The folder-with-nested-projects pattern used for the GKE farm is the one to copy whenever several environments share an identical shape — it keeps the env boundary visible without repeating the folder label three times.
 
 When adapting it, replace the placeholders (example.com, prj-*, vpc-*, snet-*, 10.x ranges, us-central1, ASN 64512/65010) with the user's actual values and delete components that don't apply.
 

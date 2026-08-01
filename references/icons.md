@@ -91,6 +91,9 @@ There is no Cloud Run stencil — use `app_engine` and label it "Cloud Run".
 | BigQuery | `mxgraph.gcp2.bigquery` |
 | Pub/Sub | `mxgraph.gcp2.cloud_pubsub` |
 | Dataflow · Dataproc · Composer | `mxgraph.gcp2.cloud_dataflow` · `cloud_dataproc` · `cloud_composer` |
+| Looker / Looker Studio | `mxgraph.gcp2.data_studio` |
+
+There is no Looker stencil — `data_studio` is the BI/reporting shape in the set. Use it and label it "Looker"; fill it green like the rest of the data family.
 
 ### Operations & management
 
@@ -101,7 +104,11 @@ There is no Cloud Run stencil — use `app_engine` and label it "Cloud Run".
 | Error Reporting · Trace · Debugger | `mxgraph.gcp2.error_reporting` · `trace` · `debugger` |
 | Deployment Manager / IaC | `mxgraph.gcp2.cloud_deployment_manager` |
 | Cloud APIs | `mxgraph.gcp2.cloud_apis` |
-| Apigee | `mxgraph.gcp2.apigee_api_platform` |
+| Apigee runtime / API platform | `mxgraph.gcp2.apigee_api_platform` |
+| Apigee Analytics | `mxgraph.gcp2.api_analytics` |
+| Apigee Advanced API Security (Sense) | `mxgraph.gcp2.apigee_sense` |
+
+Apigee components split across two families: the runtime, API proxies and PSC attachment are blue (`#4285F4`, integration/app), Apigee Analytics is amber (`#F9AB00`, operations), and Advanced API Security is red (`#EA4335`).
 
 ### External entities
 

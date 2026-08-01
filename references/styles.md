@@ -180,6 +180,20 @@ endArrow=classic;startArrow=classic;startFill=1;html=1;rounded=0;endFill=1;strok
 endArrow=classic;startArrow=classic;startFill=1;html=1;rounded=0;endFill=1;dashed=1;dashPattern=6 6;strokeColor=#F9AB00;strokeWidth=2;
 ```
 
+### Analytics / BI data pipeline — purple solid
+
+```
+endArrow=classic;html=1;rounded=0;endFill=1;strokeColor=#A142F4;strokeWidth=2;
+```
+
+Use for the one-way flow of events and telemetry into the warehouse (Pub/Sub → Dataflow → BigQuery → Looker). It is deliberately not the green storage colour — this is a traffic class, not a service family.
+
+### Identity federation (SAML / OIDC) — grey dashed, pattern 4 4
+
+```
+endArrow=classic;html=1;rounded=0;endFill=1;dashed=1;dashPattern=4 4;strokeColor=#5F6368;strokeWidth=2;
+```
+
 ### NCC spoke attachment (structural, not traffic) — grey thick, no arrowhead
 
 ```
@@ -196,7 +210,7 @@ Short arrows can't carry a text label. Use numbered badges on the traffic path i
 </mxCell>
 ```
 
-Color the badge to match its flow class (`#202124` inbound, `#34A853` egress, `#F9AB00` hybrid, `#EA4335` east-west).
+Color the badge to match its flow class (`#202124` inbound, `#34A853` egress, `#F9AB00` hybrid, `#EA4335` east-west, `#A142F4` analytics). Two-digit badges need `width`/`height` 22 and `fontSize=10` or the numeral clips.
 
 ## Edge label (white tag on a line)
 
