@@ -1,0 +1,768 @@
+<mxfile host="Electron" agent="drawio" version="29.6.6">
+  <diagram name="GCP-Landing-Zone" id="gcp-lz-1">
+    <mxGraphModel dx="1843" dy="1380" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2700" pageHeight="1720" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="title" value="&lt;font style=&quot;font-size:26px;color:#202124;&quot;&gt;&lt;b&gt;Example-Corp — Google Cloud Landing Zone&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:13px;color:#5F6368;&quot;&gt;Hub-and-spoke via Network Connectivity Center · Shared VPC host + service projects · Cloud NGFW inspection · Dedicated Interconnect + HA VPN backup&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="26" width="2000" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ext-inet" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#5F6368;shape=mxgraph.gcp2.internet_connection;" vertex="1" parent="1">
+          <mxGeometry x="95" y="120" width="90" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext-inet-l" value="&lt;font style=&quot;font-size:11px;&quot;&gt;&lt;b&gt;Internet&lt;/b&gt;&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="60" y="194" width="160" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext-users" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#5F6368;shape=mxgraph.gcp2.users;" vertex="1" parent="1">
+          <mxGeometry x="280" y="128" width="60" height="55" as="geometry"/>
+        </mxCell>
+        <mxCell id="ext-users-l" value="&lt;font style=&quot;font-size:11px;&quot;&gt;&lt;b&gt;Public users&lt;/b&gt;&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="250" y="194" width="120" height="18" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="org" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#5F6368;strokeWidth=2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="250" width="2350" height="1320" as="geometry"/>
+        </mxCell>
+        <mxCell id="org-l" value="&lt;font style=&quot;font-size:14px;color:#5F6368;&quot;&gt;&lt;b&gt;Google Cloud Organization · example.com&lt;/b&gt; — folder: /Production&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="258" width="1200" height="22" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="edge" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F3F4;strokeColor=#DADCE0;dashed=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="70" y="300" width="2290" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-l" value="&lt;font style=&quot;font-size:11px;color:#5F6368;&quot;&gt;&lt;b&gt;Google global edge · Front End (GFE) — anycast, global&lt;/b&gt;&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="304" width="700" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="edge-r" value="&lt;font style=&quot;font-size:11px;color:#5F6368;&quot;&gt;&lt;b&gt;Org-wide security &amp;amp; operations (prj-ops / prj-sec)&lt;/b&gt;&lt;/font&gt;" style="text;html=1;align=right;verticalAlign=middle;strokeColor=none;fillColor=none;spacingRight=10;" vertex="1" parent="1">
+          <mxGeometry x="1660" y="304" width="700" height="18" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ic-dns" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.cloud_dns;" vertex="1" parent="1">
+          <mxGeometry x="175" y="332" width="50" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="ic-dns-l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;Cloud DNS&lt;/b&gt;&lt;br&gt;public + private zones&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="125" y="384" width="150" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ic-armor" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#EA4335;shape=mxgraph.gcp2.cloud_armor;" vertex="1" parent="1">
+          <mxGeometry x="375" y="330" width="50" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="ic-armor-l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;Cloud Armor&lt;/b&gt;&lt;br&gt;DDoS + WAF policy&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="325" y="384" width="150" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ic-cdn" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.cloud_cdn;" vertex="1" parent="1">
+          <mxGeometry x="565" y="332" width="50" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="ic-cdn-l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;Cloud CDN&lt;/b&gt;&lt;br&gt;cached static content&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="515" y="384" width="150" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ic-alb" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.cloud_load_balancing;" vertex="1" parent="1">
+          <mxGeometry x="750" y="330" width="50" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="ic-alb-l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;Global External ALB&lt;/b&gt;&lt;br&gt;managed TLS cert&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="700" y="384" width="150" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ic-iap" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#EA4335;shape=mxgraph.gcp2.identity_aware_proxy;" vertex="1" parent="1">
+          <mxGeometry x="975" y="330" width="50" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="ic-iap-l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;Identity-Aware Proxy&lt;/b&gt;&lt;br&gt;BeyondCorp admin access&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="925" y="384" width="150" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ic-log" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#F9AB00;shape=mxgraph.gcp2.logging;" vertex="1" parent="1">
+          <mxGeometry x="1525" y="332" width="50" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="ic-log-l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;Cloud Logging&lt;/b&gt;&lt;br&gt;org log sink&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1475" y="384" width="150" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ic-mon" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#F9AB00;shape=mxgraph.gcp2.cloud_monitoring;" vertex="1" parent="1">
+          <mxGeometry x="1705" y="332" width="50" height="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="ic-mon-l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;Cloud Monitoring&lt;/b&gt;&lt;br&gt;metrics + alerting&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1655" y="384" width="150" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ic-scc" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#EA4335;shape=mxgraph.gcp2.cloud_security_command_center;" vertex="1" parent="1">
+          <mxGeometry x="1885" y="330" width="50" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="ic-scc-l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;Security Command Center&lt;/b&gt;&lt;br&gt;Premium tier&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1835" y="384" width="150" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ic-kms" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#EA4335;shape=mxgraph.gcp2.key_management_service;" vertex="1" parent="1">
+          <mxGeometry x="2065" y="330" width="50" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="ic-kms-l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;Cloud KMS&lt;/b&gt;&lt;br&gt;CMEK key rings&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="2015" y="384" width="150" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="ic-iam" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#EA4335;shape=mxgraph.gcp2.cloud_iam;" vertex="1" parent="1">
+          <mxGeometry x="2245" y="330" width="50" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="ic-iam-l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;Cloud IAM&lt;/b&gt;&lt;br&gt;org policy + groups&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="2195" y="384" width="150" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="prj-hub" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FBFF;strokeColor=#4285F4;strokeWidth=2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="70" y="500" width="2290" height="620" as="geometry"/>
+        </mxCell>
+        <mxCell id="prj-hub-l" value="&lt;font style=&quot;font-size:12px;color:#1A73E8;&quot;&gt;&lt;b&gt;Project · prj-net-hub&lt;/b&gt; — Shared VPC host project (all spokes below are service projects)&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="506" width="1200" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="vpc-hub" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6FBF7;strokeColor=#34A853;strokeWidth=2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="95" y="560" width="2240" height="540" as="geometry"/>
+        </mxCell>
+        <mxCell id="vpc-hub-i" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#34A853;shape=mxgraph.gcp2.virtual_private_cloud;" vertex="1" parent="1">
+          <mxGeometry x="105" y="566" width="26" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="vpc-hub-l" value="&lt;font style=&quot;font-size:12px;color:#188038;&quot;&gt;&lt;b&gt;vpc-hub&lt;/b&gt; · custom mode · 10.10.0.0/16 · global routing ON&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="138" y="566" width="900" height="22" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="region" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#9AA0A6;dashed=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="115" y="605" width="2200" height="480" as="geometry"/>
+        </mxCell>
+        <mxCell id="region-l" value="&lt;font style=&quot;font-size:11px;color:#5F6368;&quot;&gt;&lt;b&gt;Region · us-central1&lt;/b&gt;&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="115" y="609" width="400" height="18" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="zone-a" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#AECBFA;dashed=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="125" y="640" width="2180" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="zone-a-l" value="&lt;font style=&quot;font-size:10px;color:#1A73E8;font-style:italic;&quot;&gt;zone us-central1-a&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="125" y="644" width="300" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="zone-b" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#AECBFA;dashed=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="125" y="860" width="2180" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="zone-b-l" value="&lt;font style=&quot;font-size:10px;color:#1A73E8;font-style:italic;&quot;&gt;zone us-central1-b&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="125" y="864" width="300" height="16" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sn-mgmt-a" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34A853;dashed=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="135" y="670" width="400" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-mgmt-a-l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;snet-mgmt-a&lt;/b&gt; · 10.10.0.0/24&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="135" y="674" width="390" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-mgmt-a-c1" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.compute_engine;" vertex="1" parent="1">
+          <mxGeometry x="209" y="712" width="42" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-mgmt-a-c1l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Bastion / Ops VM&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="170" y="756" width="120" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-mgmt-a-c2" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.compute_engine;" vertex="1" parent="1">
+          <mxGeometry x="409" y="712" width="42" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-mgmt-a-c2l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Config / Terraform runner&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="370" y="756" width="120" height="26" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sn-proxy-a" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34A853;dashed=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="575" y="670" width="400" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-proxy-a-l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;snet-proxy-a&lt;/b&gt; · 10.10.1.0/24 · proxy-only&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="575" y="674" width="390" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-proxy-a-c1" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.cloud_load_balancing;" vertex="1" parent="1">
+          <mxGeometry x="754" y="710" width="42" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-proxy-a-c1l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Envoy proxies — regional&lt;br&gt;internal ALB backends&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="700" y="756" width="150" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sn-ngfw-a" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34A853;dashed=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1015" y="670" width="400" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-ngfw-a-l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;snet-ngfw-a&lt;/b&gt; · 10.10.2.0/24&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1015" y="674" width="390" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-ngfw-a-c1" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#EA4335;shape=mxgraph.gcp2.cloud_firewall_rules;" vertex="1" parent="1">
+          <mxGeometry x="1089" y="710" width="42" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-ngfw-a-c1l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Cloud NGFW Enterprise&lt;br&gt;endpoint (L7 + IPS)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="756" width="120" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-ngfw-a-c2" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.compute_engine;" vertex="1" parent="1">
+          <mxGeometry x="1289" y="712" width="42" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-ngfw-a-c2l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;3rd-party NVA (active)&lt;br&gt;behind internal LB&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="756" width="120" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sn-egress-a" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34A853;dashed=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1455" y="670" width="400" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-egress-a-l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;snet-egress-a&lt;/b&gt; · 10.10.3.0/26&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1455" y="674" width="390" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-egress-a-c1" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#34A853;shape=mxgraph.gcp2.gateway;" vertex="1" parent="1">
+          <mxGeometry x="1529" y="710" width="42" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-egress-a-c1l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Cloud NAT gateway&lt;br&gt;static egress IPs&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1490" y="756" width="120" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-egress-a-c2" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.cloud_router;" vertex="1" parent="1">
+          <mxGeometry x="1729" y="710" width="42" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-egress-a-c2l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Cloud Router&lt;br&gt;(NAT control plane)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1690" y="756" width="120" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sn-transit-a" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34A853;dashed=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1895" y="670" width="400" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-transit-a-l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;snet-transit-a&lt;/b&gt; · 10.10.4.0/26&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1895" y="674" width="390" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-transit-a-c1" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.dedicated_interconnect;" vertex="1" parent="1">
+          <mxGeometry x="2169" y="710" width="42" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-transit-a-c1l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Dedicated Interconnect&lt;br&gt;VLAN attachment (primary)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="2120" y="756" width="140" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-transit-a-c2" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.cloud_router;" vertex="1" parent="1">
+          <mxGeometry x="1969" y="710" width="42" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-transit-a-c2l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Cloud Router&lt;br&gt;BGP ASN 64512&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1930" y="756" width="120" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sn-mgmt-b" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34A853;dashed=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="135" y="890" width="400" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-mgmt-b-l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;snet-mgmt-b&lt;/b&gt; · 10.10.8.0/24&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="135" y="894" width="390" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-mgmt-b-c1" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.compute_engine;" vertex="1" parent="1">
+          <mxGeometry x="209" y="932" width="42" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-mgmt-b-c1l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Bastion (standby)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="170" y="976" width="120" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-mgmt-b-c2" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.cloud_filestore;" vertex="1" parent="1">
+          <mxGeometry x="409" y="932" width="42" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-mgmt-b-c2l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Filestore — tooling share&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="370" y="976" width="120" height="26" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sn-proxy-b" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34A853;dashed=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="575" y="890" width="400" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-proxy-b-l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;snet-proxy-b&lt;/b&gt; · 10.10.9.0/24 · proxy-only&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="575" y="894" width="390" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-proxy-b-c1" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.cloud_load_balancing;" vertex="1" parent="1">
+          <mxGeometry x="754" y="930" width="42" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-proxy-b-c1l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Envoy proxies (HA peer)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="700" y="976" width="150" height="26" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sn-ngfw-b" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34A853;dashed=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1015" y="890" width="400" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-ngfw-b-l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;snet-ngfw-b&lt;/b&gt; · 10.10.10.0/24&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1015" y="894" width="390" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-ngfw-b-c1" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#EA4335;shape=mxgraph.gcp2.cloud_firewall_rules;" vertex="1" parent="1">
+          <mxGeometry x="1089" y="930" width="42" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-ngfw-b-c1l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Cloud NGFW endpoint&lt;br&gt;(zonal HA peer)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1050" y="976" width="120" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-ngfw-b-c2" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.compute_engine;" vertex="1" parent="1">
+          <mxGeometry x="1289" y="932" width="42" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-ngfw-b-c2l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;3rd-party NVA (standby)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1250" y="976" width="120" height="26" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sn-egress-b" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34A853;dashed=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1455" y="890" width="400" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-egress-b-l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;snet-egress-b&lt;/b&gt; · 10.10.11.0/26&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1455" y="894" width="390" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-egress-b-c1" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#34A853;shape=mxgraph.gcp2.gateway;" vertex="1" parent="1">
+          <mxGeometry x="1529" y="930" width="42" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-egress-b-c1l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Cloud NAT (same GW,&lt;br&gt;regional resource)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1490" y="976" width="120" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-egress-b-c2" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#EA4335;shape=mxgraph.gcp2.cloud_security_scanner;" vertex="1" parent="1">
+          <mxGeometry x="1729" y="930" width="42" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-egress-b-c2l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Secure Web Proxy&lt;br&gt;egress FQDN allow-list&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1690" y="976" width="130" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sn-transit-b" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34A853;dashed=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1895" y="890" width="400" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-transit-b-l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;&lt;b&gt;snet-transit-b&lt;/b&gt; · 10.10.12.0/26&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1895" y="894" width="390" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-transit-b-c1" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.cloud_vpn;" vertex="1" parent="1">
+          <mxGeometry x="2169" y="930" width="42" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-transit-b-c1l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;HA VPN gateway&lt;br&gt;2 tunnels (backup)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="2120" y="976" width="140" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-transit-b-c2" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.cloud_router;" vertex="1" parent="1">
+          <mxGeometry x="1969" y="930" width="42" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="sn-transit-b-c2l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Cloud Router&lt;br&gt;BGP ASN 64512&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1930" y="976" width="120" height="30" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="ncc" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4285F4;strokeColor=#4285F4;" vertex="1" parent="1">
+          <mxGeometry x="70" y="1140" width="2290" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="ncc-i" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#FFFFFF;shape=mxgraph.gcp2.cloud_network;" vertex="1" parent="1">
+          <mxGeometry x="960" y="1146" width="38" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="ncc-l" value="&lt;font style=&quot;font-size:13px;color:#FFFFFF;&quot;&gt;&lt;b&gt;Network Connectivity Center — hub &amp;quot;ncc-hub&amp;quot;&lt;/b&gt; · VPC spokes · hierarchical firewall policy applied at folder level&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="1150" width="1100" height="28" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sp1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FBFF;strokeColor=#4285F4;strokeWidth=2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="70" y="1210" width="442" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp1-l" value="&lt;font style=&quot;font-size:11px;color:#1A73E8;&quot;&gt;&lt;b&gt;prj-shared-svcs&lt;/b&gt; — service project&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="70" y="1216" width="430" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp1-vpc" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6FBF7;strokeColor=#34A853;strokeWidth=2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="85" y="1255" width="412" height="275" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp1-vpc-l" value="&lt;font style=&quot;font-size:10px;color:#188038;&quot;&gt;&lt;b&gt;vpc-shared&lt;/b&gt; · 10.20.0.0/16&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="85" y="1260" width="400" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp1-sn" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34A853;dashed=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1305" width="382" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp1-sn-l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;&lt;b&gt;snet-shared&lt;/b&gt; · 10.20.0.0/24 · us-central1&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1310" width="370" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp1-i1" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.compute_engine;" vertex="1" parent="1">
+          <mxGeometry x="143" y="1362" width="42" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp1-i1l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;AD domain controllers&lt;br&gt;(2 zones)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="109" y="1406" width="110" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp1-i2" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.cloud_dns;" vertex="1" parent="1">
+          <mxGeometry x="270" y="1363" width="42" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp1-i2l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;DNS forwarding&lt;br&gt;+ peering zones&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="236" y="1406" width="110" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp1-i3" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#34A853;shape=mxgraph.gcp2.cloud_storage;" vertex="1" parent="1">
+          <mxGeometry x="397" y="1363" width="42" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp1-i3l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Artifact / patch&lt;br&gt;repository bucket&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="363" y="1406" width="110" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp1-note" value="&lt;font style=&quot;font-size:9px;color:#5F6368;&quot;&gt;Hybrid DNS: on-prem forwarders → Cloud DNS inbound policy in vpc-hub&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="100" y="1465" width="370" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sp2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FBFF;strokeColor=#4285F4;strokeWidth=2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="532" y="1210" width="442" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp2-l" value="&lt;font style=&quot;font-size:11px;color:#1A73E8;&quot;&gt;&lt;b&gt;prj-prod&lt;/b&gt; — service project · VPC-SC perimeter&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="532" y="1216" width="430" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp2-vpc" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6FBF7;strokeColor=#34A853;strokeWidth=2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="547" y="1255" width="412" height="275" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp2-vpc-l" value="&lt;font style=&quot;font-size:10px;color:#188038;&quot;&gt;&lt;b&gt;vpc-prod&lt;/b&gt; · 10.30.0.0/16&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="547" y="1260" width="400" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp2-sn" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34A853;dashed=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="562" y="1305" width="382" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp2-sn-l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;&lt;b&gt;snet-prod&lt;/b&gt; · 10.30.0.0/22 · secondary ranges for GKE&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="562" y="1310" width="370" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp2-i1" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.container_engine;" vertex="1" parent="1">
+          <mxGeometry x="605" y="1362" width="42" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp2-i1l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;GKE private cluster&lt;br&gt;regional, 3 zones&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="571" y="1406" width="110" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp2-i2" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.compute_engine;" vertex="1" parent="1">
+          <mxGeometry x="732" y="1362" width="42" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp2-i2l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;MIG — app tier&lt;br&gt;autoscaled&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="698" y="1406" width="110" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp2-i3" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#34A853;shape=mxgraph.gcp2.cloud_sql;" vertex="1" parent="1">
+          <mxGeometry x="859" y="1362" width="42" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp2-i3l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Cloud SQL HA&lt;br&gt;private services access&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="820" y="1406" width="120" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp2-note" value="&lt;font style=&quot;font-size:9px;color:#5F6368;&quot;&gt;Egress default-deny; all Internet-bound traffic forced through vpc-hub Cloud NAT&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="562" y="1465" width="370" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sp3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FBFF;strokeColor=#4285F4;strokeWidth=2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="994" y="1210" width="442" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp3-l" value="&lt;font style=&quot;font-size:11px;color:#1A73E8;&quot;&gt;&lt;b&gt;prj-nonprod&lt;/b&gt; — dev / test / staging&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="994" y="1216" width="430" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp3-vpc" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6FBF7;strokeColor=#34A853;strokeWidth=2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1009" y="1255" width="412" height="275" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp3-vpc-l" value="&lt;font style=&quot;font-size:10px;color:#188038;&quot;&gt;&lt;b&gt;vpc-nonprod&lt;/b&gt; · 10.40.0.0/16&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1009" y="1260" width="400" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp3-sn" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34A853;dashed=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1024" y="1305" width="382" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp3-sn-l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;&lt;b&gt;snet-nonprod&lt;/b&gt; · 10.40.0.0/22&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1024" y="1310" width="370" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp3-i1" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.compute_engine;" vertex="1" parent="1">
+          <mxGeometry x="1067" y="1362" width="42" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp3-i1l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Dev / test VMs&lt;br&gt;(preemptible)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1033" y="1406" width="110" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp3-i2" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.container_engine;" vertex="1" parent="1">
+          <mxGeometry x="1194" y="1362" width="42" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp3-i2l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;GKE Autopilot&lt;br&gt;staging&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="1406" width="110" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp3-i3" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#F9AB00;shape=mxgraph.gcp2.container_builder;" vertex="1" parent="1">
+          <mxGeometry x="1321" y="1362" width="42" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp3-i3l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Cloud Build&lt;br&gt;private pool&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1287" y="1406" width="110" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp3-note" value="&lt;font style=&quot;font-size:9px;color:#5F6368;&quot;&gt;No route to vpc-prod — isolated by NCC spoke route filtering&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1024" y="1465" width="370" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sp4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FBFF;strokeColor=#4285F4;strokeWidth=2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1456" y="1210" width="442" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp4-l" value="&lt;font style=&quot;font-size:11px;color:#1A73E8;&quot;&gt;&lt;b&gt;prj-data&lt;/b&gt; — analytics · VPC-SC perimeter&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1456" y="1216" width="430" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp4-vpc" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6FBF7;strokeColor=#34A853;strokeWidth=2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1471" y="1255" width="412" height="275" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp4-vpc-l" value="&lt;font style=&quot;font-size:10px;color:#188038;&quot;&gt;&lt;b&gt;vpc-data&lt;/b&gt; · 10.50.0.0/16 · Private Service Connect&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1471" y="1260" width="400" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp4-sn" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34A853;dashed=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1486" y="1305" width="382" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp4-sn-l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;&lt;b&gt;snet-data&lt;/b&gt; · 10.50.0.0/24 · PSC endpoint 10.50.9.10&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1486" y="1310" width="370" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp4-i1" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#34A853;shape=mxgraph.gcp2.bigquery;" vertex="1" parent="1">
+          <mxGeometry x="1529" y="1362" width="42" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp4-i1l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;BigQuery&lt;br&gt;CMEK datasets&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1495" y="1406" width="110" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp4-i2" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#34A853;shape=mxgraph.gcp2.cloud_storage;" vertex="1" parent="1">
+          <mxGeometry x="1656" y="1363" width="42" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp4-i2l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Cloud Storage&lt;br&gt;data lake + archive&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1622" y="1406" width="110" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp4-i3" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#34A853;shape=mxgraph.gcp2.cloud_pubsub;" vertex="1" parent="1">
+          <mxGeometry x="1783" y="1362" width="42" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp4-i3l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Pub/Sub + Dataflow&lt;br&gt;ingestion&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1749" y="1406" width="110" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp4-note" value="&lt;font style=&quot;font-size:9px;color:#5F6368;&quot;&gt;All Google APIs reached over Private Service Connect — no external IPs&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1486" y="1465" width="370" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="sp5" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8FBFF;strokeColor=#4285F4;strokeWidth=2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1918" y="1210" width="442" height="340" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp5-l" value="&lt;font style=&quot;font-size:11px;color:#1A73E8;&quot;&gt;&lt;b&gt;prj-web&lt;/b&gt; — public-facing workloads&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="1918" y="1216" width="430" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp5-vpc" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F6FBF7;strokeColor=#34A853;strokeWidth=2;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1933" y="1255" width="412" height="275" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp5-vpc-l" value="&lt;font style=&quot;font-size:10px;color:#188038;&quot;&gt;&lt;b&gt;vpc-web&lt;/b&gt; · 10.60.0.0/16&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1933" y="1260" width="400" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp5-sn" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#34A853;dashed=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="1948" y="1305" width="382" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp5-sn-l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;&lt;b&gt;snet-web&lt;/b&gt; · 10.60.0.0/24 · Serverless VPC connector&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1948" y="1310" width="370" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp5-i1" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#4285F4;shape=mxgraph.gcp2.app_engine;" vertex="1" parent="1">
+          <mxGeometry x="1991" y="1362" width="42" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp5-i1l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Cloud Run services&lt;br&gt;internal ingress only&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1957" y="1406" width="110" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp5-i2" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#34A853;shape=mxgraph.gcp2.cloud_storage;" vertex="1" parent="1">
+          <mxGeometry x="2118" y="1363" width="42" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp5-i2l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Static assets bucket&lt;br&gt;(CDN origin)&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="2084" y="1406" width="110" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp5-i3" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#F9AB00;shape=mxgraph.gcp2.container_registry;" vertex="1" parent="1">
+          <mxGeometry x="2245" y="1362" width="42" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp5-i3l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Artifact Registry&lt;br&gt;signed images&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="2211" y="1406" width="110" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="sp5-note" value="&lt;font style=&quot;font-size:9px;color:#5F6368;&quot;&gt;Public entry only via the global ALB above — no external IPs on instances&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1948" y="1465" width="370" height="40" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="onprem" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FAFAFA;strokeColor=#5F6368;strokeWidth=2;dashed=1;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="2430" y="600" width="230" height="380" as="geometry"/>
+        </mxCell>
+        <mxCell id="onprem-l" value="&lt;font style=&quot;font-size:11px;color:#5F6368;&quot;&gt;&lt;b&gt;On-premises&lt;/b&gt;&lt;br&gt;HQ datacenter · 172.16.0.0/12&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="2435" y="606" width="220" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="onprem-dc" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#5F6368;shape=mxgraph.gcp2.external_data_center;" vertex="1" parent="1">
+          <mxGeometry x="2510" y="650" width="70" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="onprem-dc-l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;HQ datacenter&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="2440" y="714" width="210" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="onprem-rtr" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#5F6368;shape=mxgraph.gcp2.network;" vertex="1" parent="1">
+          <mxGeometry x="2520" y="745" width="50" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="onprem-rtr-l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Edge routers — BGP ASN 65010&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="2440" y="795" width="210" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="onprem-usr" value="" style="sketch=0;html=1;aspect=fixed;strokeColor=none;shadow=0;dashed=0;fillColor=#5F6368;shape=mxgraph.gcp2.users;" vertex="1" parent="1">
+          <mxGeometry x="2517" y="840" width="55" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="onprem-usr-l" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Corporate users&lt;br&gt;+ branch sites&lt;/font&gt;" style="text;html=1;align=center;verticalAlign=top;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="2440" y="894" width="210" height="28" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="f1" style="endArrow=classic;html=1;rounded=0;endFill=1;strokeWidth=2;strokeColor=#202124;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ext-inet" target="ic-armor">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="235"/>
+              <mxPoint x="400" y="235"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f2" style="endArrow=classic;html=1;rounded=0;endFill=1;strokeWidth=2;strokeColor=#202124;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ic-armor" target="ic-cdn">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f3" style="endArrow=classic;html=1;rounded=0;endFill=1;strokeWidth=2;strokeColor=#202124;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ic-cdn" target="ic-alb">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f4" style="endArrow=classic;html=1;rounded=0;endFill=1;strokeWidth=2;strokeColor=#202124;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ic-alb" target="sn-proxy-a">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f5" style="endArrow=classic;html=1;rounded=0;endFill=1;strokeWidth=2;strokeColor=#202124;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="sn-proxy-a" target="sn-ngfw-a">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f6" style="endArrow=classic;html=1;rounded=0;endFill=1;strokeWidth=2;strokeColor=#202124;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.595;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sn-ngfw-a" target="ncc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1215" y="850"/>
+              <mxPoint x="1435" y="850"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f7" style="endArrow=classic;html=1;rounded=0;endFill=1;dashed=1;strokeColor=#34A853;strokeWidth=2;exitX=0.692;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="ncc" target="sn-egress-b">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f8" style="endArrow=classic;html=1;rounded=0;endFill=1;dashed=1;strokeColor=#34A853;strokeWidth=2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="sn-egress-a" target="ext-inet">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1655" y="486"/>
+              <mxPoint x="55" y="486"/>
+              <mxPoint x="55" y="155"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f9" style="endArrow=classic;startArrow=classic;startFill=1;html=1;rounded=0;endFill=1;dashed=1;dashPattern=12 12;strokeColor=#1A73E8;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.89;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ic-kms" target="vpc-hub">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="f9-lbl" value="&lt;font style=&quot;font-size:9px;&quot;&gt;Private Google Access&lt;br&gt;restricted.googleapis.com VIP&lt;/font&gt;" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;fillColor=#FFFFFF;strokeColor=none;" vertex="1" connectable="0" parent="f9">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f10" style="endArrow=classic;startArrow=classic;startFill=1;html=1;rounded=0;endFill=1;strokeColor=#F9AB00;strokeWidth=4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="sn-transit-a-c1" target="onprem-rtr">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2410" y="730"/>
+              <mxPoint x="2410" y="768"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f11" style="endArrow=classic;startArrow=classic;startFill=1;html=1;rounded=0;endFill=1;dashed=1;dashPattern=6 6;strokeColor=#F9AB00;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="sn-transit-b-c1" target="onprem-rtr">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2390" y="950"/>
+              <mxPoint x="2390" y="768"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f12" style="endArrow=none;html=1;rounded=0;strokeColor=#5F6368;strokeWidth=4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="prj-hub" target="ncc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="a1" style="endArrow=none;html=1;rounded=0;strokeColor=#5F6368;strokeWidth=3;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ncc" target="sp1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="291" y="1199"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a2" style="endArrow=none;html=1;rounded=0;strokeColor=#5F6368;strokeWidth=3;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ncc" target="sp2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="753" y="1199"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a3" style="endArrow=none;html=1;rounded=0;strokeColor=#5F6368;strokeWidth=3;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ncc" target="sp3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1215" y="1199"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a4" style="endArrow=none;html=1;rounded=0;strokeColor=#5F6368;strokeWidth=3;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ncc" target="sp4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1677" y="1199"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a5" style="endArrow=none;html=1;rounded=0;strokeColor=#5F6368;strokeWidth=3;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ncc" target="sp5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2139" y="1199"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f13" style="endArrow=classic;startArrow=classic;startFill=1;html=1;rounded=0;endFill=1;dashed=1;dashPattern=8 8;strokeColor=#EA4335;strokeWidth=2;exitX=0.615;exitY=0;exitDx=0;exitDy=0;entryX=0.571;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="sp2-vpc" target="sp1-vpc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="1242"/>
+              <mxPoint x="320" y="1242"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="b1" value="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#202124;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="290" y="225" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="b2" value="2" style="ellipse;whiteSpace=wrap;html=1;fillColor=#202124;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="765" y="600" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="b3" value="3" style="ellipse;whiteSpace=wrap;html=1;fillColor=#202124;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="985" y="716" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="b4" value="4" style="ellipse;whiteSpace=wrap;html=1;fillColor=#202124;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1425" y="1090" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="b5" value="5" style="ellipse;whiteSpace=wrap;html=1;fillColor=#34A853;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1673" y="1090" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="b6" value="6" style="ellipse;whiteSpace=wrap;html=1;fillColor=#34A853;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="900" y="476" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="b7" value="7" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F9AB00;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="2400" y="690" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="b8" value="8" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F9AB00;strokeColor=none;fontColor=#FFFFFF;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="2380" y="880" width="20" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="legend" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#DADCE0;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1590" width="2620" height="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend-t" value="&lt;font style=&quot;font-size:11px;color:#5F6368;&quot;&gt;&lt;b&gt;Legend&lt;/b&gt;&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1594" width="200" height="16" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="lg1" style="endArrow=classic;html=1;rounded=0;endFill=1;strokeWidth=2;strokeColor=#202124;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="1630" as="sourcePoint"/>
+            <mxPoint x="100" y="1630" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lg1l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;Inbound public traffic (1-4)&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="108" y="1620" width="260" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg2" style="endArrow=classic;html=1;rounded=0;endFill=1;dashed=1;strokeColor=#34A853;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="430" y="1630" as="sourcePoint"/>
+            <mxPoint x="470" y="1630" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lg2l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;Egress via Cloud NAT (5-6)&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="478" y="1620" width="260" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg3" style="endArrow=classic;startArrow=classic;startFill=1;html=1;rounded=0;endFill=1;dashed=1;dashPattern=8 8;strokeColor=#EA4335;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="800" y="1630" as="sourcePoint"/>
+            <mxPoint x="840" y="1630" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lg3l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;East-West between spokes via NCC&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="848" y="1620" width="280" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg4" style="endArrow=classic;startArrow=classic;startFill=1;html=1;rounded=0;endFill=1;dashed=1;dashPattern=12 12;strokeColor=#1A73E8;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1190" y="1630" as="sourcePoint"/>
+            <mxPoint x="1230" y="1630" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lg4l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;Private Google Access / Private Service Connect&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1238" y="1620" width="320" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg5" style="endArrow=classic;startArrow=classic;startFill=1;html=1;rounded=0;endFill=1;strokeColor=#F9AB00;strokeWidth=4;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1620" y="1630" as="sourcePoint"/>
+            <mxPoint x="1660" y="1630" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lg5l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;Dedicated Interconnect — primary (7)&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="1668" y="1620" width="280" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg6" style="endArrow=classic;startArrow=classic;startFill=1;html=1;rounded=0;endFill=1;dashed=1;dashPattern=6 6;strokeColor=#F9AB00;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2010" y="1630" as="sourcePoint"/>
+            <mxPoint x="2050" y="1630" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lg6l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;HA VPN — backup (8)&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="2058" y="1620" width="220" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="lg7" style="endArrow=none;html=1;rounded=0;strokeColor=#5F6368;strokeWidth=3;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2300" y="1630" as="sourcePoint"/>
+            <mxPoint x="2340" y="1630" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lg7l" value="&lt;font style=&quot;font-size:10px;&quot;&gt;NCC spoke attachment (structural)&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="2348" y="1620" width="300" height="20" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="lg-steps" value="&lt;font style=&quot;font-size:10px;color:#3C4043;&quot;&gt;&lt;b&gt;Traffic path:&lt;/b&gt; &lt;b&gt;1&lt;/b&gt; user request hits the Google global edge and is scrubbed by Cloud Armor (DDoS + WAF rules) → &lt;b&gt;2&lt;/b&gt; cache miss is forwarded by the global external ALB into the regional proxy-only subnet → &lt;b&gt;3&lt;/b&gt; Cloud NGFW Enterprise performs L7 inspection and IPS in the hub → &lt;b&gt;4&lt;/b&gt; clean traffic is routed to the workload spoke over the NCC hub. &lt;b&gt;5&lt;/b&gt; spoke egress is forced to the hub by a default route → &lt;b&gt;6&lt;/b&gt; Cloud NAT (fixed IPs) + Secure Web Proxy FQDN allow-list to the Internet. &lt;b&gt;7&lt;/b&gt; on-prem reaches all spokes over Dedicated Interconnect with BGP on redundant Cloud Routers; &lt;b&gt;8&lt;/b&gt; HA VPN carries the same prefixes at a longer AS-path as automatic backup.&lt;/font&gt;" style="text;html=1;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;spacingLeft=10;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1650" width="2600" height="40" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
